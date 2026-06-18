@@ -1,0 +1,63 @@
+name: Infrastructure Change
+description: Propose an infrastructure or DevOps workflow change.
+title: "[Infra]: "
+labels: ["infrastructure", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use this template for infrastructure, deployment pipeline, or operational changes.
+
+  - type: textarea
+    id: change-description
+    attributes:
+      label: Change Description
+      description: Describe the infrastructure change being proposed.
+      placeholder: |
+        - What are you changing?
+        - Which environment(s) are affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact-assessment
+    attributes:
+      label: Impact Assessment
+      description: Describe the risk, impact, and any required downtime.
+      placeholder: |
+        - What systems are affected?
+        - Which teams need to verify the change?
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollout-plan
+    attributes:
+      label: Rollout Plan
+      description: Include rollout and rollback steps.
+      placeholder: |
+        - How will this change be deployed?
+        - What is the rollback path if this fails?
+
+  - type: textarea
+    id: test-plan
+    attributes:
+      label: Test Plan
+      description: How should this change be validated?
+      placeholder: |
+        - Unit tests
+        - Integration tests
+        - Smoke tests
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this change?
+      options:
+        - Low - Nice to have
+        - Medium - Should be done soon
+        - High - Important for upcoming release
+        - Critical - Must be addressed immediately
+    validations:
+      required: true

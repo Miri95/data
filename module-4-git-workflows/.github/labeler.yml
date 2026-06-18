@@ -1,0 +1,29 @@
+# Automatic label rules based on changed files
+# See: https://github.com/actions/labeler
+
+"module-2-terraform/**":
+  - infrastructure
+  - terraform
+
+"module-3-github-actions/**":
+  - devops
+  - ci/cd
+
+"module-4-git-workflows/**":
+  - process
+  - documentation
+
+"**/*.md":
+  - documentation
+
+"**/Dockerfile":
+  - docker
+
+"**/package.json":
+  - dependencies
+
+"**/*.yml":
+  - infrastructure
+
+"**/*.yaml":
+  - infrastructure

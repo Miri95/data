@@ -1,0 +1,19 @@
+name-template: '🚀 Upcoming Release'
+tag-template: 'v$NEXT_PATCH'
+categories:
+  - title: 'Features'
+    label: 'feature'
+  - title: 'Bug Fixes'
+    label: 'bug'
+  - title: 'Infrastructure'
+    label: 'infrastructure'
+  - title: 'Documentation'
+    label: 'documentation'
+change-template: '- $TITLE (#$NUMBER) by @$AUTHOR'
+no-changes-template: '- No changes since the last release'
+template: |
+  ## What changed
+  $CHANGES
+
+  ## Notes
+  $NOTES

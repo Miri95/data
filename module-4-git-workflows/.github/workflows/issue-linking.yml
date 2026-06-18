@@ -1,0 +1,26 @@
+name: Require Issue Linking
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, ready_for_review]
+
+jobs:
+  enforce-issue-link:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const body = context.payload.pull_request.body || '';
+            const linkedIssue = /(?:fixes|closes|resolves)\s+#\d+/gi.test(body) || /#\d+/.test(body);
+            if (!linkedIssue) {
+              await github.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body: 'Please link this PR to an issue using `Fixes #123`, `Closes #123`, or `Relates to #123`.'
+              });
+              throw new Error('Pull requests must reference an issue to improve traceability.');
+            }

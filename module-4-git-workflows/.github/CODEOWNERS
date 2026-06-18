@@ -1,0 +1,17 @@
+# Code owners for automatic review requests
+# Use team or user handles configured in your GitHub organization.
+
+# Infrastructure and Terraform files
+/module-2-terraform/ @devops-team @infra-team
+
+# CI/CD and GitHub Actions automation
+/module-3-github-actions/ @devops-team @platform-team
+
+# Git workflow docs and templates
+/module-4-git-workflows/ @devops-team
+
+# Documentation files
+*.md @documentation-team
+
+# Default ownership for all code changes
+* @devops-team

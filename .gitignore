@@ -1,0 +1,15 @@
+# Ignore Terraform plugin and cache directories
+**/.terraform/
+
+# Ignore local Terraform state
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore editor and OS files
+.DS_Store
+.vscode/

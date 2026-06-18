@@ -1,0 +1,27 @@
+environment          = "dev"
+project_name         = "devops-monitoring"
+resource_group_name  = "rg-monitoring"
+location              = "East US"
+action_group_email    = "alerts@example.com"
+failed_request_threshold = 5
+metric_alert_severity  = 2
+budget_amount          = 1000
+budget_threshold_percent = 80
+budget_contact_emails  = ["alerts@example.com"]
+log_analytics_retention_days = 30
+diagnostic_retention_days    = 30
+
+diagnostic_settings = [
+  {
+    name             = "diag-appgw"
+    resource_id      = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-devops-demo/providers/Microsoft.Network/applicationGateways/agw-devops-demo"
+    log_categories   = ["ApplicationGatewayAccessLog", "ApplicationGatewayFirewallLog"]
+    metric_categories = ["AllMetrics"]
+  },
+  {
+    name             = "diag-storage"
+    resource_id      = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-devops-demo/providers/Microsoft.Storage/storageAccounts/stgdevopsdemo"
+    log_categories   = ["StorageRead", "StorageWrite"]
+    metric_categories = ["AllMetrics"]
+  }
+]
